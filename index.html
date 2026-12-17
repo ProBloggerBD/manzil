@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>মঞ্জিল</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Noto+Naskh+Arabic:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="extra.css">
+</head>
+<body>
+
+<header class="top-header">
+  <div class="header-title">
+    <h1>মঞ্জিল</h1>
+    <div class="header-sub">প্রতিদিনের আমল</div>
+  </div>
+  <div class="header-progress">
+    <span id="progress-text"></span>
+  </div>
+  <button id="settings-btn" class="icon-btn" aria-label="সেটিং">⚙</button>
+</header>
+
+<div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+
+<main id="app">
+  <div id="card-area" class="card-area"></div>
+  <div id="empty-msg" class="empty-msg" hidden>কোনো বুকমার্ক করা কার্ড নেই</div>
+</main>
+
+<aside id="drawer" class="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <div class="drawer-tabs">
+      <button class="drawer-tab active" data-tab="intro">ভূমিকা</button>
+      <button class="drawer-tab" data-tab="toc">সূচিপত্র</button>
+      <button class="drawer-tab" data-tab="rules">নিয়মকানুন</button>
+    </div>
+    <button id="drawer-close" class="icon-btn" aria-label="বন্ধ">✕</button>
+  </div>
+  <div class="drawer-body">
+    <section id="tab-intro" class="drawer-panel active">
+      <p>ভূমিকা এখানে পরে বসবে। (ডেমো টেক্সট)</p>
+    </section>
+    <section id="tab-toc" class="drawer-panel">
+      <ul id="toc-list" class="toc-list"></ul>
+      <div class="drawer-actions">
+        <button id="copy-full-arabic" class="text-btn">পুরো মঞ্জিলের আরবি কপি</button>
+        <button id="reset-all" class="text-btn">সব রিসেট</button>
+      </div>
+    </section>
+    <section id="tab-rules" class="drawer-panel">
+      <p>নিয়মকানুন এখানে পরে বসবে। (ডেমো টেক্সট)</p>
+    </section>
+  </div>
+</aside>
+<div id="drawer-overlay" class="drawer-overlay" hidden></div>
+
+<nav class="bottom-nav">
+  <button id="btn-prev" class="nav-btn">আগে</button>
+  <button id="btn-toc" class="nav-btn">সূচি</button>
+  <button id="btn-bookmarks" class="nav-btn">বুকমার্ক</button>
+  <button id="btn-next" class="nav-btn">পরে</button>
+</nav>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="app.js"></script>
+<script src="extra.js"></script>
+</body>
+</html>

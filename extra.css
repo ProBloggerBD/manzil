@@ -1,0 +1,170 @@
+/* extra.css — অতিরিক্ত ডিজাইন। style.css-এ হাত দেওয়া হয়নি। */
+
+/* ওয়াকফ চিহ্ন (ط ع لا ইত্যাদি) কতটা উপরে বসবে — সব চিহ্নের জন্য একই মান।
+   এক জায়গায় বদলালেই সবগুলো নড়বে: আরো নামাতে -0.5em, আরো তুলতে -1.1em করুন। */
+:root { --waqf-top: -0.8em; }
+
+/* ---------- কার্ড বদলের অ্যানিমেশন ---------- */
+.card.slide-next { animation: slideFromRight .25s ease; }
+.card.slide-prev { animation: slideFromLeft .25s ease; }
+@keyframes slideFromRight { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: none; } }
+@keyframes slideFromLeft  { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: none; } }
+
+/* ---------- বুকমার্ক বাটন (কার্ডের মাথায়) ---------- */
+.btn-bookmark {
+  position: absolute; top: -2px; right: 0;
+  width: 36px; height: 36px;
+  border: 1px solid var(--gold-soft);
+  border-radius: 50%;
+  background: var(--cream);
+  font-size: 18px; line-height: 1;
+  color: var(--muted);
+}
+.btn-bookmark.active { color: var(--green); background: var(--green-soft); border-color: var(--green); }
+
+/* ---------- শিরোনাম: বুকমার্ক বাটনের নিচে ঢেকে যাওয়া ঠিক করা ---------- */
+/* দুই পাশে সমান জায়গা রাখা হয়েছে, তাই শিরোনাম মাঝখানেই থাকে।
+   লম্বা শিরোনাম বাটনের নিচে না গিয়ে নিজে থেকে দুই লাইনে ভেঙে নামে।
+   ছোট শিরোনামে (যেমন সূরা আল-ফাতিহা) কোনো পরিবর্তন দেখা যায় না। */
+.card-head { padding-left: 44px; padding-right: 44px; }
+.card-title { overflow-wrap: anywhere; }
+
+/* ---------- আরবি লেখার রেন্ডারিং ---------- */
+/* হরকত অক্ষরের গায়ে বসানো ও আরবি শেপিং ঠিক রাখতে */
+.arabic {
+  font-kerning: normal;
+  font-variant-ligatures: normal;
+  text-rendering: optimizeLegibility;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* ---------- আয়াতের শেষ: ওয়াকফ + আয়াত নম্বর + সোনালী গোল অর্নামেন্ট ---------- */
+/* শেষ দুই শব্দ/টোকেন + অর্নামেন্ট একসাথে, নতুন লাইনে ঝুলে পড়বে না */
+.arabic .nw { white-space: nowrap; }
+
+/* আয়াত নম্বর: মেরুন গাঢ় আরবি অঙ্ক, দুই পাশে অলংকৃত ব্র্যাকেট ﴿ ﴾ (U+FD3F / U+FD3E) */
+.arabic .ayah-end {
+  position: relative;
+  display: inline-block;
+  margin: 0 .25em;
+  font-size: .8em;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--maroon);
+  vertical-align: middle;
+  direction: rtl;
+  white-space: nowrap;
+}
+.arabic .ayah-end::before { content: "\FD3F"; font-weight: 400; margin-left: .2em; }
+.arabic .ayah-end::after  { content: "\FD3E"; font-weight: 400; margin-right: .2em; }
+
+/* ওয়াকফ চিহ্ন (ۙ ؕ ۚ ۘۙ ইত্যাদি): শব্দের গায়ে লেগে থাকা কম্বাইনিং মার্ক।
+   আকার একই (1em) রাখা হয়েছে — আকার বদলালে ব্রাউজার শেপিং ভেঙে চিহ্নকে আলাদা করে ভাসিয়ে দেয়।
+   শুধু রঙ বদলায়। */
+.arabic .waqf { color: var(--maroon); font-size: 1em; }
+
+/* অক্ষর-ওয়াকফ (ج ط ق ز লা) ও রুকু (ع): মুসহাফের মতো ছোট মেরুন করে শব্দের শেষে উপরে।
+   দুটোর উচ্চতা একই (--waqf-top), তাই এক লাইনে দুই রকম উচ্চতা হবে না। */
+.arabic .waqf-letter,
+.arabic .ruku-sign {
+  display: inline-block;
+  position: relative;
+  top: var(--waqf-top);
+  margin: 0 .12em;
+  color: var(--maroon);
+  font-size: .55em;
+  line-height: 1;
+  vertical-align: baseline;
+}
+/* ع অক্ষরের গড়ন নিজেই বড়, তাই .55em-এ অন্য চিহ্নের চেয়ে বড় দেখায় — একটু ছোট করা হলো।
+   em নিজের ফন্ট-সাইজের হিসাবে চলে, তাই top-ও (.55 ÷ .45 ≈ 1.22 গুণ) বাড়ানো হলো যাতে উচ্চতা একই থাকে।
+   আরো ছোট করতে .40em (আর 1.38), বড় করতে .50em (আর 1.1) দিন। */
+/* সুকুনের পরের মাদ্দা (যেমন كَفَرُوْٓا): সুকুনের উপরে তোলা।
+   --madd-up-top: যত বেশি ঋণাত্মক, তত উপরে; আরো তুলতে -1.4em, নামাতে -0.8em। */
+.arabic .madd-up {
+  --madd-up-top: -1.1em;
+  position: relative;
+  top: var(--madd-up-top);
+}
+
+/* ওয়াকফ অক্ষর (ج ط ق ز, আর অক্ষর হিসেবে লেখা لا): মুসহাফের মতো ছোট করে শব্দের শেষ অক্ষরের উপরে।
+   (ۙ ؕ ۚ-এর মতো কম্বাইনিং চিহ্ন ফন্ট নিজেই উপরে বসায়, এই নিয়ম শুধু আলাদা অক্ষরের জন্য।)
+   --waqf-letter-top: যত বেশি ঋণাত্মক, তত উপরে; নামাতে -1.6em, তুলতে -2.4em।
+   font-size: বড় করতে .50em, ছোট করতে .40em। */
+.arabic .waqf-letter {
+  --waqf-letter-top: -2em;
+  font-size: .45em;
+  top: var(--waqf-letter-top);
+}
+/* ج-এর গড়ন ط ও لا-এর চেয়ে চওড়া, তাই একই আকারে বড় দেখায় — একটু ছোট করা হলো।
+   top নিজের আকারের হিসাবে চলে, তাই (.45 ÷ .38 ≈ 1.18 গুণ) বাড়ানো হলো যাতে উচ্চতা একই থাকে।
+   আরো ছোট করতে .34em (আর 1.32), বড় করতে .42em (আর 1.07)। */
+.arabic .waqf-letter[data-w="ج"] {
+  font-size: .38em;
+  top: calc(var(--waqf-letter-top) * 1.18);
+}
+
+/* ع শব্দের পাশে না বসে শেষ অক্ষরের উপরে বসবে (ط ও لا-এর মতো):
+   --ruku-shift: যত বেশি ঋণাত্মক, তত ডানে (শব্দের দিকে) সরে; বাঁয়ে সরাতে মান বাড়ান (০.২৫em), ডানে সরাতে কমান (-০.১em)।
+   --ruku-top: যত বেশি ঋণাত্মক, তত উপরে; নামাতে -২.৬em, তুলতে -৩.২em।
+   font-size: ع-এর গড়ন ط/لا-এর চেয়ে বড়, তাই .37em-এ ওদের সমান দেখায়; বড় করতে .41em, ছোট করতে .33em। */
+.arabic .ruku-sign {
+  --ruku-shift: 0.12em;
+  --ruku-top: -2.9em;
+  font-size: .37em;
+  top: var(--ruku-top);
+  margin-right: var(--ruku-shift);
+}
+
+/* ---------- অডিও বাটন ---------- */
+.btn-audio.playing { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+.btn-audio.loading { opacity: .6; }
+.btn-audio.error { border-color: var(--maroon); color: var(--maroon); background: var(--maroon-soft); }
+
+/* ---------- ফুল মঞ্জিল অডিও বার ---------- */
+.audio-bar {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  max-width: 640px; margin: 0 auto 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--gold-soft);
+  border-radius: 12px;
+  background: var(--cream-2);
+  font-size: 14px;
+}
+.audio-bar .tool-btn.playing { background: var(--green-soft); border-color: var(--green); }
+
+/* ---------- কপি বাটনের সারি ---------- */
+.copy-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+
+/* ---------- ডেভেলপমেন্ট-অনলি JSON কপি (কাজ শেষে হাইড/রিমুভ) ---------- */
+.btn-dev-json {
+  border: 1px dashed var(--maroon);
+  color: var(--maroon);
+  background: var(--maroon-soft);
+}
+body.hide-dev .btn-dev-json { display: none; }
+
+/* ---------- ফোকাস ও ছোট স্ক্রিন ---------- */
+button:focus-visible, .toc-list li:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+@media (max-width: 380px) {
+  /* আরবির সাইজ এখন app.js-এর applyFont() ঠিক করে (ছোট স্ক্রিনে বেস ২৬px) */
+  .tool-btn { padding: 6px 9px; font-size: 13px; }
+  .card { padding: 16px 10px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card.slide-next, .card.slide-prev { animation: none; }
+  .drawer, .progress-fill { transition: none; }
+}
+
+/* ---------- প্রতিটা আয়াতের নিচে হালকা চিকন সোনালী ডিভাইডার (শেষ আয়াতে নয়) ---------- */
+.arabic .ayah-line { position: relative; padding-bottom: 6px; margin-bottom: 6px; }
+.arabic .ayah-line:not(:last-child)::after {
+  content: "";
+  position: absolute; left: 12%; right: 12%; bottom: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  opacity: .6;
+}
